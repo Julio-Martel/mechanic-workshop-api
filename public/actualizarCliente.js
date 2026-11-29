@@ -7,4 +7,16 @@ APLICAR FUNCION PARA LUEGO MANDAR LOS DATOS DEL CLIENTE Y ACTUALIZARLOS
 
 
 */
-botonCliente.addEventListener('click', () => {})
+
+const actualizarCliente = (id) => {
+    try {
+
+    } catch(error){
+        
+    } 
+}
+
+
+botonCliente.addEventListener('click', (id) => {
+    actualizarCliente(id);
+})
