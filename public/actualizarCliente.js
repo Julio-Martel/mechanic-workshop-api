@@ -8,11 +8,14 @@ APLICAR FUNCION PARA LUEGO MANDAR LOS DATOS DEL CLIENTE Y ACTUALIZARLOS
 
 */
 
-const actualizarCliente = (id) => {
+const actualizarCliente = async(id) => {
     try {
+        const clienteActualizado = await fetch(`http://localhost:3000/clientes/actualizar/${id}`);
+
+
 
     } catch(error){
-        
+
     } 
 }
 
