@@ -17,14 +17,14 @@ const actualizarCliente = async(id) => {
             throw new Error('No se pudo actualizar el cliente.');
         }
 
-        const resultado = clienteActualizado.json();
+        const resultado = await clienteActualizado.json();
 
+        console.log(resultado);
 
     } catch(error){
-
+        console.log(error);
     } 
 }
-
 
 botonCliente.addEventListener('click', (id) => {
     actualizarCliente(id);
