@@ -8,9 +8,13 @@ const actualizarCliente = async(id) => {
                 'Content-Type': 'application/json'
             },
             body: JSON.stringify({
-                // aqui ira el valor a modificar, que podra ser variable
+               nombre,
+               apellido,
+               dni,
+               telefono,
+               email 
             })
-        });
+        });// NECESITO VER ESTO 
 
 
         if(!clienteActualizado.ok){
