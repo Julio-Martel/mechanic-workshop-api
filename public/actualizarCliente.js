@@ -1,8 +1,10 @@
 const botonCliente = document.getElementById('boton');
+const idCliente = document.getElementById('id-cliente');
 
 const actualizarCliente = async(id) => {
     try {
-        const clienteActualizado = await fetch(`http://localhost:3000/clientes/actualizar/${id}`, {
+        const clienteActualizado = await fetch(`http://localhost:3000/clientes/actualizar/${id}`, 
+            {
             method: 'PATCH',
             headers: {
                 'Content-Type': 'application/json'
@@ -31,5 +33,11 @@ const actualizarCliente = async(id) => {
 }
 
 botonCliente.addEventListener('click', (id) => {
+    
+    
+
+
+
+
     actualizarCliente(id);
 })
