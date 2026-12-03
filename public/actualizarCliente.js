@@ -19,7 +19,7 @@ const actualizarCliente = async(id) => {
             }
     );
 
-        // CREAR UN OBJETO DINAMICO
+    
 
 
         if(!clienteActualizado.ok){
