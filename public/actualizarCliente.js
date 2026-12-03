@@ -14,12 +14,12 @@ const actualizarCliente = async(id) => {
                telefono,
                email 
             })
-        });// NECESITO VER ESTO 
+        });
 
 
         if(!clienteActualizado.ok){
             throw new Error('No se pudo actualizar el cliente.');
-        }
+        } 
 
         const resultado = await clienteActualizado.json();
 
