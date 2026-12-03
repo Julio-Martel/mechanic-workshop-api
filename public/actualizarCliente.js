@@ -1,7 +1,13 @@
 const botonCliente = document.getElementById('boton');
 const idCliente = document.getElementById('id-cliente');
+const nombreCliente = document.getElementById('nom-cliente');
+const apellidoCliente = document.getElementById('ape-cliente');
+const dniCliente = document.getElementById('dni-cliente');
+const telCliente = document.getElementById('tel-cliente');
+const emailCliente = document.getElementById('em-cliente');
 
-const actualizarCliente = async(id) => {
+
+const actualizarCliente = async(id,datos) => {
     try {
         const clienteActualizado = await fetch(`http://localhost:3000/clientes/actualizar/${id}`, 
             {
@@ -9,18 +15,9 @@ const actualizarCliente = async(id) => {
                 headers: {
                     'Content-Type': 'application/json'
                 },
-                body: JSON.stringify({
-                    nombre,
-                    apellido,
-                    dni,
-                    telefono,
-                    email 
-                })
+                body: JSON.stringify(datos);
             }
     );
-
-    
-
 
         if(!clienteActualizado.ok){
             throw new Error('No se pudo actualizar el cliente.');
@@ -36,7 +33,35 @@ const actualizarCliente = async(id) => {
 }
 
 botonCliente.addEventListener('click', () => {
-    const idClienteValue = idClienteValue.value;
+    const datosCliente = {};
+    
+    const idClienteValue = idCliente.value;
+    const nombreClienteValue = nombreCliente.value;
+    const apellidoClienteValue = apellidoCliente.value;
+    const dniClienteValue = dniCliente.value;
+    const telClienteValue = telCliente.value;
+    const emailClienteValue = emailCliente.value;
 
-    actualizarCliente(idClienteValue);
+    if(nombreClienteValue){
+        datosCliente.nombre = nombreClienteValue;
+    }
+
+    if(apellidoClienteValue){
+        datosCliente.apellido = apellidoClienteValue;
+    }
+
+    if(dniClienteValue){
+        datosCliente.dni = dniClienteValue;
+    }
+
+    if(telClienteValue){
+        datosCliente.telefono = telClienteValue;
+    }
+
+
+    if(emailClienteValue){
+        datosCliente.email = emailClienteValue;
+    }
+
+    actualizarCliente(idClienteValue,datosCliente);
 })
