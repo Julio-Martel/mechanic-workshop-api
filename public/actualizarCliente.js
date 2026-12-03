@@ -1,5 +1,7 @@
 const botonCliente = document.getElementById('boton');
 const idCliente = document.getElementById('id-cliente');
+const idClienteValue = idClienteValue.value;
+
 
 const actualizarCliente = async(id) => {
     try {
@@ -32,12 +34,12 @@ const actualizarCliente = async(id) => {
     } 
 }
 
-botonCliente.addEventListener('click', (id) => {
+botonCliente.addEventListener('click', (idCliente) => {
     
     
 
 
 
 
-    actualizarCliente(id);
+    actualizarCliente(idCliente);
 })
