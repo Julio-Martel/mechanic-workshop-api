@@ -1,24 +1,25 @@
 const botonCliente = document.getElementById('boton');
 const idCliente = document.getElementById('id-cliente');
-const idClienteValue = idClienteValue.value;
-
 
 const actualizarCliente = async(id) => {
     try {
         const clienteActualizado = await fetch(`http://localhost:3000/clientes/actualizar/${id}`, 
             {
-            method: 'PATCH',
-            headers: {
-                'Content-Type': 'application/json'
-            },
-            body: JSON.stringify({
-               nombre,
-               apellido,
-               dni,
-               telefono,
-               email 
-            })
-        });
+                method: 'PATCH',
+                headers: {
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify({
+                    nombre,
+                    apellido,
+                    dni,
+                    telefono,
+                    email 
+                })
+            }
+    );
+
+        // CREAR UN OBJETO DINAMICO
 
 
         if(!clienteActualizado.ok){
@@ -34,12 +35,8 @@ const actualizarCliente = async(id) => {
     } 
 }
 
-botonCliente.addEventListener('click', (idCliente) => {
-    
-    
+botonCliente.addEventListener('click', () => {
+    const idClienteValue = idClienteValue.value;
 
-
-
-
-    actualizarCliente(idCliente);
+    actualizarCliente(idClienteValue);
 })
