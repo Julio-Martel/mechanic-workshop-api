@@ -28,6 +28,9 @@ const actualizarCliente = async(id,datos) => {
         const resultado = await clienteActualizado.json();
 
         contendorPrincipal.innerHTML = '';
+        mensaje.textContent = 'CLIENTE ACTUALIZADO';
+
+        contendorPrincipal.appendChild(mensaje);
 
 
     } catch(error){
