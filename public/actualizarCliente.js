@@ -9,8 +9,6 @@ const emailCliente = document.getElementById('em-cliente');
 const mensaje = document.createElement('h1');
 const contendorPrincipal = document.getElementById('contenedor-form-button');
 
-/*
-
 const actualizarCliente = async(id,datos) => {
     try {
         const clienteActualizado = await fetch(`http://localhost:3000/clientes/actualizar/${id}`, 
@@ -27,7 +25,7 @@ const actualizarCliente = async(id,datos) => {
             throw new Error('No se pudo actualizar el cliente.');
         } 
 
-        const resultado = await clienteActualizado.json();
+        await clienteActualizado.json();
 
         contendorPrincipal.innerHTML = '';
         mensaje.textContent = 'CLIENTE ACTUALIZADO';
@@ -38,14 +36,9 @@ const actualizarCliente = async(id,datos) => {
     } catch(error){
         mensaje.textContent = 'NO SE PUDO ACTUALIZAR EL CLIENTE'
     } 
+
+
 }
-
-    
-        continuar aqui para que se vea visualmente
-    
-    
-    */
-
 
 botonCliente.addEventListener('click', () => {
     const datosCliente = {};
@@ -80,5 +73,5 @@ botonCliente.addEventListener('click', () => {
 
     console.log(datosCliente);
 
-    //actualizarCliente(idClienteValue,datosCliente);
+    actualizarCliente(idClienteValue,datosCliente);
 })
