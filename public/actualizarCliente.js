@@ -9,6 +9,8 @@ const emailCliente = document.getElementById('em-cliente');
 const mensaje = document.createElement('h1');
 const contendorPrincipal = document.getElementById('contenedor-form-button');
 
+/*
+
 const actualizarCliente = async(id,datos) => {
     try {
         const clienteActualizado = await fetch(`http://localhost:3000/clientes/actualizar/${id}`, 
@@ -38,7 +40,7 @@ const actualizarCliente = async(id,datos) => {
     } 
 }
 
-    /*
+    
         continuar aqui para que se vea visualmente
     
     
@@ -75,5 +77,8 @@ botonCliente.addEventListener('click', () => {
         datosCliente.email = emailClienteValue;
     }
 
-    actualizarCliente(idClienteValue,datosCliente);
+
+    console.log(datosCliente);
+
+    //actualizarCliente(idClienteValue,datosCliente);
 })
