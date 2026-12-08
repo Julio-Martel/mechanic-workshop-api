@@ -10,6 +10,8 @@ const mensaje = document.createElement('h1');
 const contendorPrincipal = document.getElementById('contenedor-form-button');
 
 const actualizarCliente = async(id,datos) => {
+
+    console.log(id)
     try {
         const clienteActualizado = await fetch(`http://localhost:3000/clientes/actualizar/${id}`, 
             {
@@ -35,15 +37,15 @@ const actualizarCliente = async(id,datos) => {
 
     } catch(error){
         mensaje.textContent = 'NO SE PUDO ACTUALIZAR EL CLIENTE'
+        contendorPrincipal.appendChild(mensaje);
     } 
-
 
 }
 
 botonCliente.addEventListener('click', () => {
     const datosCliente = {};
     
-    const idClienteValue = idCliente.value;
+    const idClienteValue = parseInt(idCliente.value);
     const nombreClienteValue = nombreCliente.value;
     const apellidoClienteValue = apellidoCliente.value;
     const dniClienteValue = dniCliente.value;
@@ -69,9 +71,6 @@ botonCliente.addEventListener('click', () => {
     if(emailClienteValue){
         datosCliente.email = emailClienteValue;
     }
-
-
-    console.log(datosCliente);
 
     actualizarCliente(idClienteValue,datosCliente);
 })
