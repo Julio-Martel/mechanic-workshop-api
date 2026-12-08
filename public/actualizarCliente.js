@@ -5,8 +5,13 @@ const apellidoCliente = document.getElementById('ape-cliente');
 const dniCliente = document.getElementById('dni-cliente');
 const telCliente = document.getElementById('tel-cliente');
 const emailCliente = document.getElementById('em-cliente');
+const botonVolverAlMenu = document.createElement('button');
+
 
 const contendorPrincipal = document.getElementById('id-body');
+
+botonVolverAlMenu.classList.add('button');
+
 
 const actualizarCliente = async(id,datos) => {
     const mensaje = document.createElement('h1');
@@ -35,7 +40,7 @@ const actualizarCliente = async(id,datos) => {
     }   
 
     contendorPrincipal.innerHTML = '';
-    contendorPrincipal.appendChild(mensaje);
+    contendorPrincipal.append(mensaje);
 }
 
 botonCliente.addEventListener('click', () => {
