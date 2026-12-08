@@ -6,12 +6,10 @@ const dniCliente = document.getElementById('dni-cliente');
 const telCliente = document.getElementById('tel-cliente');
 const emailCliente = document.getElementById('em-cliente');
 
-const mensaje = document.createElement('h1');
 const contendorPrincipal = document.getElementById('contenedor-form-button');
 
 const actualizarCliente = async(id,datos) => {
-
-    console.log(id)
+    const mensaje = document.createElement('h1');
     try {
         const clienteActualizado = await fetch(`http://localhost:3000/clientes/actualizar/${id}`, 
             {
@@ -29,17 +27,14 @@ const actualizarCliente = async(id,datos) => {
 
         await clienteActualizado.json();
 
-        contendorPrincipal.innerHTML = '';
         mensaje.textContent = 'CLIENTE ACTUALIZADO';
-
-        contendorPrincipal.appendChild(mensaje);
 
 
     } catch(error){
         mensaje.textContent = 'NO SE PUDO ACTUALIZAR EL CLIENTE'
-        contendorPrincipal.appendChild(mensaje);
     } 
 
+    return mensaje;
 }
 
 botonCliente.addEventListener('click', () => {
@@ -72,5 +67,8 @@ botonCliente.addEventListener('click', () => {
         datosCliente.email = emailClienteValue;
     }
 
-    actualizarCliente(idClienteValue,datosCliente);
+    const resultado = actualizarCliente(idClienteValue,datosCliente);
+
+    contendorPrincipal.innerHTML = '';
+    contendorPrincipal.appendChild(resultado);
 })
