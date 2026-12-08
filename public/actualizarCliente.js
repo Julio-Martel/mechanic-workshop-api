@@ -11,7 +11,7 @@ const botonVolverAlMenu = document.createElement('button');
 const contendorPrincipal = document.getElementById('id-body');
 
 botonVolverAlMenu.classList.add('button');
-
+botonVolverAlMenu.textContent = 'Volver al menu principal';
 
 const actualizarCliente = async(id,datos) => {
     const mensaje = document.createElement('h1');
@@ -40,7 +40,11 @@ const actualizarCliente = async(id,datos) => {
     }   
 
     contendorPrincipal.innerHTML = '';
-    contendorPrincipal.append(mensaje);
+    contendorPrincipal.append(mensaje,botonVolverAlMenu);
+
+
+
+
 }
 
 botonCliente.addEventListener('click', () => {
@@ -75,3 +79,28 @@ botonCliente.addEventListener('click', () => {
 
     actualizarCliente(idClienteValue,datosCliente);
 });
+
+botonVolverAlMenu.addEventListener('click', () => {
+    contendorPrincipal.innerHTML =`
+    <header class="nav-class">
+            <h1 class="titulo">Gestion del taller mecanico</h1>
+            <nav>
+                <ul class="ul-class">
+                    <li class="li-style">Registro</li>
+                    <li class="li-style">Iniciar sesion</li>
+                </ul>
+            </nav>
+        </header>
+
+        <div class="contenedor-opciones">
+            <nav>
+                <ul class="ul-opc-class">
+                    <li><a href="./clienteFiltrado.html" class="opcion">Consultar cliente por ID</a></li>
+                    <li><a href="./clientes.html" class="opcion">Obtener todos los clientes</a></li>
+                    <li><a href="./actualizarCliente.html" class="opcion">Actualizar cliente</a></li>
+                    <li><a href="#" class="opcion">Eliminar cliente</a></li>      
+                </ul>
+            </nav>
+        </div>    
+    `;
+})
