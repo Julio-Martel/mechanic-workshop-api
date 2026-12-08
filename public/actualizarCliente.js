@@ -10,6 +10,7 @@ const contendorPrincipal = document.getElementById('id-body');
 
 const actualizarCliente = async(id,datos) => {
     const mensaje = document.createElement('h1');
+    mensaje.classList.add('msj-style');
     try {
         const clienteActualizado = await fetch(`http://localhost:3000/clientes/actualizar/${id}`, 
             {
