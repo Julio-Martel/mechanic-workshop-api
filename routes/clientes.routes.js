@@ -14,7 +14,7 @@ clientesRoutes.get('/:id', consultarController);
 clientesRoutes.get('/', obtenerTodosLosClientesController);
 
 //ACTUALIZAR CLIENTE
-clientesRoutes.patch('/actualizar/:id', autenticarToken, autorizarAccesoCliente, modificarController);
+clientesRoutes.patch('/actualizar/:id', /*autenticarToken, autorizarAccesoCliente,*/ modificarController);
 
 //BORRAR CLIENTE
 clientesRoutes.delete('/:id', autenticarToken, autorizarAccesoAdmin, eliminarController);
