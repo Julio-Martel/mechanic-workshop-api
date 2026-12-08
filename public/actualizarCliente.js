@@ -6,7 +6,7 @@ const dniCliente = document.getElementById('dni-cliente');
 const telCliente = document.getElementById('tel-cliente');
 const emailCliente = document.getElementById('em-cliente');
 
-const contendorPrincipal = document.getElementById('contenedor-form-button');
+const contendorPrincipal = document.getElementById('id-body');
 
 const actualizarCliente = async(id,datos) => {
     const mensaje = document.createElement('h1');
@@ -29,12 +29,12 @@ const actualizarCliente = async(id,datos) => {
 
         mensaje.textContent = 'CLIENTE ACTUALIZADO';
 
-
     } catch(error){
         mensaje.textContent = 'NO SE PUDO ACTUALIZAR EL CLIENTE'
-    } 
+    }   
 
-    return mensaje;
+    contendorPrincipal.innerHTML = '';
+    contendorPrincipal.appendChild(mensaje);
 }
 
 botonCliente.addEventListener('click', () => {
@@ -67,8 +67,5 @@ botonCliente.addEventListener('click', () => {
         datosCliente.email = emailClienteValue;
     }
 
-    const resultado = actualizarCliente(idClienteValue,datosCliente);
-
-    contendorPrincipal.innerHTML = '';
-    contendorPrincipal.appendChild(resultado);
-})
+    actualizarCliente(idClienteValue,datosCliente);
+});
