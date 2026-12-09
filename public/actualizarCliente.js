@@ -101,6 +101,8 @@ botonVolverAlMenu.addEventListener('click', () => {
                     <li><a href="#" class="opcion">Eliminar cliente</a></li>      
                 </ul>
             </nav>
-        </div>    
+        </div>     
     `;
 })
+
+/* AGREGAR LOS ESTILOS CORRESPONDIENTES */
