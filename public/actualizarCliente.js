@@ -6,8 +6,6 @@ const dniCliente = document.getElementById('dni-cliente');
 const telCliente = document.getElementById('tel-cliente');
 const emailCliente = document.getElementById('em-cliente');
 const botonVolverAlMenu = document.createElement('button');
-
-
 const contendorPrincipal = document.getElementById('id-body');
 
 botonVolverAlMenu.classList.add('button');
