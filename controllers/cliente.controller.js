@@ -39,7 +39,7 @@ const registroController = async(req,res) => {
 const modificarController = async(req,res) => {
     try{
         const {id} = (req.params);
-        const resul = await modificarServices(id,req.body);
+        await modificarServices(id,req.body);
          
         res.status(200).json({
             mensaje: 'Datos del cliente actualizados con exito!'
