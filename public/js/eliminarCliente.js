@@ -1,0 +1,1 @@
+const botonEliminar = document.getElementById('boton-eliminar');
