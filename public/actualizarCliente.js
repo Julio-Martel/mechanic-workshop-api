@@ -39,10 +39,6 @@ const actualizarCliente = async(id,datos) => {
 
     contendorPrincipal.innerHTML = '';
     contendorPrincipal.append(mensaje,botonVolverAlMenu);
-
-
-
-
 }
 
 botonCliente.addEventListener('click', () => {

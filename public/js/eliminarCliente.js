@@ -13,12 +13,13 @@ const eliminarCliente = async(idClienteValue) => {
         }
 
         mensaje.textContent = 'Cliente eliminado correctamente!'
-        mensajeContenedor.appendChild(mensaje);
-
 
     } catch(error){
-
+        mensaje.textContent = 'No se ha podido eliminar.'
     }
+
+    mensajeContenedor.appendChild(mensaje);
+
 }
 
 
