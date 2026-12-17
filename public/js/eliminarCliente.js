@@ -1,6 +1,7 @@
 const botonEliminar = document.getElementById('boton-eliminar');
 const mensajeContenedor = document.getElementById('mensaje');
 const mensaje = document.createElement('h1');
+const contendorPrincipal = document.getElementById('contenedor-principal');
 
 const eliminarCliente = async(idClienteValue) => {
     try{
@@ -18,10 +19,10 @@ const eliminarCliente = async(idClienteValue) => {
         mensaje.textContent = 'No se ha podido eliminar.'
     }
 
+    contendorPrincipal.innerHTML = '';
     mensajeContenedor.appendChild(mensaje);
-
+    contendorPrincipal.append(mensajeContenedor);
 }
-
 
 botonEliminar.addEventListener('click', () => {
     const idCliente = document.getElementById('id-cliente');
@@ -29,3 +30,8 @@ botonEliminar.addEventListener('click', () => {
 
     eliminarCliente(idClienteValue);
 });
+
+/*
+    SEGUN CUANDO ENVIO UN ID DE CLIENTE NO SE ELIMINA, ME SALE EL ERROR 404, DEBO ARREGLAR ESO
+
+*/
