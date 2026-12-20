@@ -9,11 +9,14 @@ const eliminarCliente = async(idClienteValue) => {
             method: 'DELETE'
           })
 
+        const datos = await respuesta.json();
+          
+
         if(!respuesta.ok){
-             mensaje.textContent = respuesta.statusText;
+             mensaje.textContent = datos;
         }
 
-       
+        mensaje.textContent = 'Cliente eliminado correctamente!'
 
     } catch(error){
         mensaje.textContent = 'No se ha podido eliminar.'
