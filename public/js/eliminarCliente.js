@@ -10,10 +10,10 @@ const eliminarCliente = async(idClienteValue) => {
           })
 
         if(!respuesta.ok){
-            console.log(error);
+             mensaje.textContent = respuesta.statusText;
         }
 
-        mensaje.textContent = 'Cliente eliminado correctamente!'
+       
 
     } catch(error){
         mensaje.textContent = 'No se ha podido eliminar.'
@@ -30,8 +30,3 @@ botonEliminar.addEventListener('click', () => {
 
     eliminarCliente(idClienteValue);
 });
-
-/*
-    SEGUN CUANDO ENVIO UN ID DE CLIENTE NO SE ELIMINA, ME SALE EL ERROR 404, DEBO ARREGLAR ESO
-
-*/
