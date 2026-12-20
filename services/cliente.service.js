@@ -10,7 +10,7 @@ const registroService = async(data) => {
 
     if(!data || Object.keys(data).length === 0){
         throw new Error('BODY VACIO');
-    }
+    } 
 
     if(!data.nombre || !data.apellido || !data.dni || !data.telefono || !data.email){
         throw new Error('FORMULARIO INCOMPLETO');
@@ -54,14 +54,14 @@ const eliminarService = async(id) => {
     const usuarioEliminado = await eliminarCliente(id);
 
     if(usuarioEliminado[0] === undefined){
-        throw new Error(`USUARIO NO ENCONTRADO`);
+        throw new Error(`USUARIO NO ENCONTRADO O ELIMINADO`);
     }
 
     if(usuarioEliminado.affectedRows === 0){
         throw new Error(`NO SE PUDO BORRAR`);
     }
 
-    return usuarioEliminado;
+    return 'usuarioEliminado';
 }
 
 const consultarService = async(id) => {
