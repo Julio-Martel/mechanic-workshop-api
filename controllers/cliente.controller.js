@@ -68,35 +68,23 @@ const modificarController = async(req,res) => {
 const eliminarController = async(req,res) => {
     try {
         const {id} = req.params;
-        const clienteEliminado = await eliminarService(id);
+        await eliminarService(id);
 
-        res.status(202).json({
-            mensaje: 'Se ha eliminado el cliente con exito!'
-        })
+        res.status(202).json('Eliminado');
 
     } catch(error){
-        if(error.message === 'NO SE PUDO BORRAR'){
-            res.status(404).json({
-                mensaje: 'No se ha podido completar la operacion'
-            })
-        }
-
-        if(error.message === 'USUARIO NO ENCONTRADO'){
-            return res.status(404).json({
-                mensaje: 'Usuario no encontrado'
-            })
+        
+        if(error.message === 'USUARIO NO ENCONTRADO O ELIMINADO'){
+            return res.status(404).json('Usuario no encontrado o ya eliminado');
         }
 
         if(error.message === 'TIENE VEHICULOS'){
             return res.status(403).json({
                 mensaje: 'El cliente tiene vehiculos asociados. No se puede eliminar.'
-            })
+            });
         }
 
-        res.status(500).json({
-            mensaje: 'ERROR INTERNO',
-            error: error
-        })
+        res.status(500).json(error.message)
     }
 }
 
