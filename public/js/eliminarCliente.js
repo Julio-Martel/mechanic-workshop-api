@@ -11,9 +11,6 @@ const eliminarCliente = async(idClienteValue) => {
 
         const datos = await respuesta.json();
 
-        console.log(datos);
-
-
         if(!respuesta.ok){
              mensaje.textContent = datos;
         } else {
