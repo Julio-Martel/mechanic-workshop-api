@@ -3,6 +3,9 @@ const mensajeContenedor = document.getElementById('mensaje');
 const mensaje = document.createElement('h1');
 const contendorPrincipal = document.getElementById('contenedor-principal');
 
+mensaje.classList.add('mensaje')
+
+
 const eliminarCliente = async(idClienteValue) => {
     try{
         const respuesta = await fetch(`http://localhost:3000/clientes/${idClienteValue}`,{
