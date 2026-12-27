@@ -1,0 +1,1 @@
+const botonRegistro = document.getElementById('id-boton');
