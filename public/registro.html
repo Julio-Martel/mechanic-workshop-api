@@ -16,12 +16,63 @@
                 id="id-nombre"
                 name="nombre"
                 type="text"
-                placeholder="Ingrese nombre"
+                placeholder="Ingrese su nombre"
             required>
         </div>
 
+        <div class="campo">
+            <label for="id-apellido">Apellido:</label>
+            <input
+                id="id-apellido"
+                name="apellido"
+                type="text"
+                placeholder="Ingrese su apellido"
+            required>
+        </div>
 
+        <div class="campo">
+            <label for="id-dni">DNI:</label>
+            <input
+                id="id-dni"
+                name="dni"
+                type="text"
+                inputmode="numeric"
+                placeholder="Ingrese su DNI"
+            required>
+        </div>
 
+        <div class="campo">
+            <label for="id-tel">Telefono:</label>
+            <input
+                id="id-tel"
+                name="telefono"
+                type="tel"
+                placeholder="Ingrese su telefono"
+            required>
+        </div>    
+
+        <div class="campo">
+            <label for="id-pass">Contraseña:</label>
+            <input
+                id="id-pass"
+                name="contraseña"
+                type="password"
+            required>
+        </div>
+
+        <fieldset>
+            <legend>Rol de usuario</legend>
+            <label for="id-rol">
+                Administrador
+            </label>
+
+            <input
+                id="id-rol"
+                name="rol"
+                type="checkbox"
+                value="administrador"
+            >
+        </fieldset>
 
         <button type="submit" class="boton">
             Registrarme
