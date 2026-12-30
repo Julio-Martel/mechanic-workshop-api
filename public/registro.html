@@ -74,35 +74,23 @@
             >
         </fieldset>
 
-        <!---
-            AGREGAR LO ULTIMO QUE SERIA DEL CLIENTE 
-
-        ---> 
-
-        
+        <fieldset>
+            <legend>Rol de cliente</legend>
+            <label for="id-rol">
+                cliente
+            </label>
+            <input
+                id="id-rol"
+                name="rol"
+                type="checkbox"
+                value="cliente"
+            >
+        </fieldset>
 
         <button type="submit" class="boton">
             Registrarme
         </button>
     </form>
-
-
-
-
-    <div class="contedor-registro">
-        <label for="id-nombre" class="label-class">Nombre: </label>
-        <input id="id-nombre" class="input-class" type="text">
-        <label for="id-apellido" class="label-class">Apellido: </label>
-        <input id="id-apellido" class="input-class" type="text">
-        <label for="id-dni" class="label-class">Dni: </label>
-        <input id="id-dni" class="input-class" type="text">
-        <label for="id-telefono" class="label-class">Telefono: </label>
-        <input id="id-telefono" class="input-class" type="tel">
-        <label for="id-pass" class="label-class">Password: </label>
-        <input id="id-pass" class="input-class" type="password">
-        <label for="id-rol" class="label-class">Rol: </label>
-        <input id="id-rol" class="input-class" type="checkbox">                       
-    </div>
-    <button class="boton" id="id-boton">Registrar cliente</button>
+    <script type="module" src="../public/js/registro.js" defer></script>
 </body> 
 </html>
